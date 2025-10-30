@@ -1,0 +1,160 @@
+/* src/styles.css - simple, modern look */
+
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --primary:#0f172a; /* dark blue */
+  --accent:#ef4444; /* red */
+  --muted:#6b7280;
+  --accent-2:#0ea5a4;
+  --border: #e6e9ef;
+  --shadow: 0 6px 18px rgba(13, 26, 60, 0.06);
+  --radius:10px;
+  --radius-sm:6px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  background: linear-gradient(180deg, #f8fafc 0%, var(--bg) 100%);
+  color:var(--primary);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  font-size:15px;
+}
+
+/* page container */
+.app-wrap{
+  max-width:1100px;
+  margin:26px auto;
+  padding:18px;
+}
+
+/* navbar */
+.app-navbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:var(--primary);
+  color:white;
+  padding:14px 22px;
+  /* border-radius:8px; */
+  box-shadow:var(--shadow);
+}
+.app-navbar .brand{ font-weight:700; font-size:20px; }
+.app-navbar .navlinks{ display:flex; gap:12px; align-items:center; }
+.app-navbar a{ color:white; text-decoration:none; padding:8px 12px; border-radius:6px; }
+.app-navbar a.active, .app-navbar a:hover { background:rgba(255,255,255,0.06); }
+
+/* auth card */
+.card{
+  background:var(--card);
+  padding:22px;
+  border-radius:12px;
+  box-shadow: var(--shadow);
+  border:1px solid var(--border);
+}
+
+/* form styles */
+.form {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  max-width:520px;
+}
+.input, .select, .textarea {
+  width:100%;
+  padding:10px 12px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  outline:none;
+  font-size:14px;
+  background:white;
+}
+.input:focus, .select:focus, .textarea:focus{ border-color:var(--accent-2); box-shadow:0 6px 18px rgba(14,165,164,0.06); }
+.btn {
+  display:inline-block;
+  padding:10px 16px;
+  border-radius:8px;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+}
+.btn-primary { background:var(--primary); color:white; }
+.btn-ghost { background:transparent; color:var(--primary); border:1px solid var(--border); }
+.btn-danger { background:var(--accent); color:white; }
+
+/* page headings */
+.page-title {
+  font-size:28px;
+  margin-bottom:12px;
+  font-weight:700;
+}
+
+/* products table */
+.table {
+  width:100%;
+  border-collapse:collapse;
+  background:var(--card);
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  border:1px solid var(--border);
+}
+.table thead th {
+  background:#fbfcfd;
+  text-align:left;
+  padding:12px 14px;
+  font-weight:700;
+  color:var(--muted);
+  border-bottom:1px solid var(--border);
+}
+.table tbody td {
+  padding:14px;
+  border-bottom:1px solid var(--border);
+  vertical-align:top;
+}
+.table tbody tr:last-child td { border-bottom:none; }
+.variants-list { display:flex; flex-direction:column; gap:6px; color:#111827; }
+
+/* small controls */
+.controls { display:flex; align-items:center; gap:10px; margin:14px 0; }
+.btn-small { padding:6px 10px; border-radius:6px; font-size:13px; }
+
+/* modal */
+.modal-overlay {
+  position:fixed; inset:0; display:flex; align-items:center; justify-content:center;
+  background:rgba(10, 20, 40, 0.45);
+  z-index:9999;
+}
+.modal {
+  width:100%;
+  max-width:620px;
+  background:var(--card);
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 20px 50px rgba(6,9,20,0.3);
+  border:1px solid var(--border);
+}
+.form-row { display:flex; gap:10px; }
+.form-row .col { flex:1; }
+
+/* variant row */
+.variant-row { display:flex; gap:8px; margin-bottom:8px; }
+.variant-row input { flex:1; }
+
+/* tiny helpers */
+.text-muted { color:var(--muted); font-size:13px; }
+.badge { display:inline-block; padding:6px 10px; border-radius:999px; font-size:13px; }
+.badge.in { background:#ecfdf5; color:#027a48; border:1px solid #bbf7d0; }
+.badge.out { background:#fff1f2; color:#b91c1c; border:1px solid #fecaca; }
+
+/* responsive */
+@media (max-width:720px){
+  .app-wrap { padding:12px; margin:12px; }
+  .table thead { display:none; }
+  .table tbody td { display:block; }
+  .table tbody tr { margin-bottom:12px; border-radius:8px; overflow:hidden; border:1px solid var(--border); }
+}
